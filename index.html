@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCENTARA — Fine Fragrances</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" href="index.html">SCENT<span>ARA</span></a>
+  <div class="nav-links">
+    <a href="templates/shop.html">Shop</a>
+    <a href="templates/quiz.html">Find Your Scent</a>
+    <a href="templates/blog.html">Journal</a>
+    <a href="templates/about.html">About</a>
+    <a href="templates/contact.html">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+    <button class="nav-btn" onclick="window.location.href='templates/wishlist.html'" title="Wishlist">♡</button>
+    <button class="nav-btn" onclick="window.location.href='templates/cart.html'" title="Cart">
+      🛍
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="nav-btn" onclick="window.location.href='templates/account.html'" title="Account">👤</button>
+    <button class="mobile-nav-toggle" onclick="toggleMobileMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✓</span>
+  <span id="toastMsg">Added to cart!</span>
+</div>
+
+<!-- HOME PAGE CONTENT -->
+<div>
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-tag">New Collection 2025</div>
+      <h1>Wear Your <em>Soul</em> On Your Skin</h1>
+      <p>Discover rare fragrances crafted from the world's finest ingredients — from Mysore sandalwood to Grasse rose absolute.</p>
+      <div>
+        <button class="btn-primary" onclick="window.location.href='templates/shop.html'">Explore Collection →</button>
+        <button class="btn-outline" onclick="window.location.href='templates/quiz.html'">Find My Scent</button>
+      </div>
+    </div>
+    <div class="hero-float" id="heroFloat"></div>
+  </section>
+
+  <!-- BESTSELLERS -->
+  <div class="section">
+    <div class="section-tag">Bestsellers</div>
+    <h2 class="section-title">Most Loved<br>Fragrances</h2>
+    <div class="products-grid" id="homeProducts"></div>
+  </div>
+
+  <!-- QUIZ BANNER -->
+  <div style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:4rem 2rem;">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;">
+      <div>
+        <div class="section-tag">Personalized</div>
+        <h2 class="section-title" style="margin-bottom:1rem;">Not Sure Which<br>Scent Suits You?</h2>
+        <p style="color:var(--text2);line-height:1.7;margin-bottom:2rem;max-width:380px;">Answer 5 simple questions and we'll recommend your perfect fragrance from our collection.</p>
+        <button class="btn-primary" onclick="window.location.href='templates/quiz.html'">Take the Quiz</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">🌸</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--text);">Floral</div>
+          <div style="font-size:0.78rem;color:var(--text3);">Light & romantic</div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center;margin-top:1.5rem;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">🌿</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--text);">Fresh</div>
+          <div style="font-size:0.78rem;color:var(--text3);">Clean & airy</div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">🪵</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--text);">Woody</div>
+          <div style="font-size:0.78rem;color:var(--text3);">Warm & grounded</div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center;margin-top:1.5rem;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">🫚</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--text);">Oud</div>
+          <div style="font-size:0.78rem;color:var(--text3);">Rich & opulent</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEWS TEASER -->
+  <div class="section">
+    <div class="section-tag">What Customers Say</div>
+    <h2 class="section-title">Loved By Thousands</h2>
+    <div class="reviews-grid" id="homeReviews"></div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button class="btn-outline" onclick="window.location.href='templates/reviews.html'">Read All Reviews</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-logo" style="cursor:pointer; text-decoration:none;" href="index.html">SCENT<span>ARA</span></a>
+        <p class="footer-desc">Fine fragrances crafted for souls who refuse to be ordinary. Each bottle holds a memory waiting to be made.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Explore</div>
+        <ul class="footer-links">
+          <li><a href="templates/shop.html">All Fragrances</a></li>
+          <li><a href="templates/quiz.html">Fragrance Finder</a></li>
+          <li><a href="templates/gifting.html">Gift Sets</a></li>
+          <li><a href="templates/blog.html">Scent Journal</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Help</div>
+        <ul class="footer-links">
+          <li><a href="templates/contact.html">Contact Us</a></li>
+          <li><a href="#" onclick="event.preventDefault()">Shipping Info</a></li>
+          <li><a href="#" onclick="event.preventDefault()">Returns</a></li>
+          <li><a href="#" onclick="event.preventDefault()">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Account</div>
+        <ul class="footer-links">
+          <li><a href="templates/account.html">My Account</a></li>
+          <li><a href="templates/wishlist.html">Wishlist</a></li>
+          <li><a href="templates/account.html">Loyalty Points</a></li>
+          <li><a href="templates/reviews.html">Leave a Review</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 SCENTARA. All rights reserved.</span>
+      <span style="color:var(--accent)">Made with ♡ for fragrance lovers</span>
+    </div>
+  </footer>
+</div>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
