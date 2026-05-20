@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — SCENTARA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" href="../index.html">SCENT<span>ARA</span></a>
+  <div class="nav-links">
+    <a href="shop.html">Shop</a>
+    <a href="quiz.html">Find Your Scent</a>
+    <a href="blog.html">Journal</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+    <button class="nav-btn" onclick="window.location.href='wishlist.html'" title="Wishlist">♡</button>
+    <button class="nav-btn" onclick="window.location.href='cart.html'" title="Cart">
+      🛍
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="nav-btn" onclick="window.location.href='account.html'" title="Account">👤</button>
+    <button class="mobile-nav-toggle" onclick="toggleMobileMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✓</span>
+  <span id="toastMsg">Added to cart!</span>
+</div>
+
+<!-- ACCOUNT CONTENT -->
+<div class="section" style="padding-top:100px;">
+  <div style="max-width:1100px;margin:0 auto;padding:0 2rem;">
+    <div class="account-grid">
+      <div class="account-sidebar">
+        <div style="text-align:center;padding:1rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:1rem;">
+          <div style="width:60px;height:60px;background:var(--bg3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 0.75rem;border:2px solid var(--accent);">👤</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--text);" id="accName">My Account</div>
+          <div style="font-size:0.78rem;color:var(--text3);">Gold Member</div>
+        </div>
+        <a class="account-nav-link active" onclick="showPanel('orders',this)">📦 My Orders</a>
+        <a class="account-nav-link" onclick="showPanel('loyalty',this)">💎 Loyalty Points</a>
+        <a class="account-nav-link" onclick="showPanel('profile',this)">✏️ Edit Profile</a>
+        <a class="account-nav-link" onclick="window.location.href='wishlist.html'">♡ Wishlist</a>
+      </div>
+      <div>
+        <!-- Orders Panel -->
+        <div class="account-panel active" id="panel-orders">
+          <div class="section-tag">History</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--text);margin-bottom:1.5rem;">My Orders</h3>
+          <div id="ordersList"></div>
+        </div>
+        <!-- Loyalty Panel -->
+        <div class="account-panel" id="panel-loyalty">
+          <div class="section-tag">Rewards</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--text);margin-bottom:1.5rem;">Loyalty Program</h3>
+          <div class="loyalty-card">
+            <div class="loyalty-tier">Gold Member</div>
+            <div class="loyalty-pts" id="loyaltyPts">0</div>
+            <div style="font-size:0.85rem;opacity:0.8;">points available</div>
+            <div style="margin-top:1.5rem;font-size:0.8rem;opacity:0.7;">Every Rs.100 = 1 point • 500 pts = Rs.200 off</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center;box-shadow:var(--shadow);">
+              <div style="font-size:1.5rem;margin-bottom:0.5rem;">🥉</div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--text);">Bronze</div>
+              <div style="font-size:0.75rem;color:var(--text3);">0–499 pts</div>
+            </div>
+            <div style="background:rgba(196,163,90,0.1);border:1.5px solid var(--accent);border-radius:var(--radius);padding:1.25rem;text-align:center;">
+              <div style="font-size:1.5rem;margin-bottom:0.5rem;">🥇</div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--accent);">Gold ✓</div>
+              <div style="font-size:0.75rem;color:var(--text3);">500–1999 pts</div>
+            </div>
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center;box-shadow:var(--shadow);">
+              <div style="font-size:1.5rem;margin-bottom:0.5rem;">💎</div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--text);">Diamond</div>
+              <div style="font-size:0.75rem;color:var(--text3);">2000+ pts</div>
+            </div>
+          </div>
+        </div>
+        <!-- Profile Panel -->
+        <div class="account-panel" id="panel-profile">
+          <div class="section-tag">Settings</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--text);margin-bottom:1.5rem;">Edit Profile</h3>
+          <div class="checkout-form">
+            <div class="form-group"><label class="form-label">Name</label><input class="form-input" id="profName" placeholder="Your name"></div>
+            <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="profPhone" placeholder="+92..."></div>
+            <div class="form-group full"><label class="form-label">Email</label><input class="form-input" id="profEmail" placeholder="email@example.com"></div>
+            <div class="form-group full"><label class="form-label">Default Address</label><input class="form-input" id="profAddr" placeholder="Your address"></div>
+          </div>
+          <button class="btn-primary" style="margin-top:1.5rem;" onclick="saveProfile()">Save Profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" style="cursor:pointer; text-decoration:none;" href="../index.html">SCENT<span style="color:var(--accent)">ARA</span></a>
+      <p class="footer-desc">Fine fragrances crafted for souls who refuse to be ordinary. Each bottle holds a memory waiting to be made.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Explore</div>
+      <ul class="footer-links">
+        <li><a href="shop.html">All Fragrances</a></li>
+        <li><a href="quiz.html">Fragrance Finder</a></li>
+        <li><a href="gifting.html">Gift Sets</a></li>
+        <li><a href="blog.html">Scent Journal</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Help</div>
+      <ul class="footer-links">
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="#" onclick="event.preventDefault()">Shipping Info</a></li>
+        <li><a href="#" onclick="event.preventDefault()">Returns</a></li>
+        <li><a href="#" onclick="event.preventDefault()">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Account</div>
+      <ul class="footer-links">
+        <li><a href="account.html">My Account</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li><a href="account.html">Loyalty Points</a></li>
+        <li><a href="reviews.html">Leave a Review</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 SCENTARA. All rights reserved.</span>
+    <span style="color:var(--accent)">Made with ♡ for fragrance lovers</span>
+  </div>
+</footer>
+
+<script src="../js/app.js" defer></script>
+</body>
+</html>

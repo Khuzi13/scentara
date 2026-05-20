@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fragrance Details — SCENTARA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" href="../index.html">SCENT<span>ARA</span></a>
+  <div class="nav-links">
+    <a href="shop.html">Shop</a>
+    <a href="quiz.html">Find Your Scent</a>
+    <a href="blog.html">Journal</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+    <button class="nav-btn" onclick="window.location.href='wishlist.html'" title="Wishlist">♡</button>
+    <button class="nav-btn" onclick="window.location.href='cart.html'" title="Cart">
+      🛍
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="nav-btn" onclick="window.location.href='account.html'" title="Account">👤</button>
+    <button class="mobile-nav-toggle" onclick="toggleMobileMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✓</span>
+  <span id="toastMsg">Added to cart!</span>
+</div>
+
+<!-- PRODUCT DETAIL CONTENT -->
+<div class="section" style="padding-top:100px;">
+  <div id="productDetail"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" style="cursor:pointer; text-decoration:none;" href="../index.html">SCENT<span style="color:var(--accent)">ARA</span></a>
+      <p class="footer-desc">Fine fragrances crafted for souls who refuse to be ordinary. Each bottle holds a memory waiting to be made.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Explore</div>
+      <ul class="footer-links">
+        <li><a href="shop.html">All Fragrances</a></li>
+        <li><a href="quiz.html">Fragrance Finder</a></li>
+        <li><a href="gifting.html">Gift Sets</a></li>
+        <li><a href="blog.html">Scent Journal</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Help</div>
+      <ul class="footer-links">
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="#" onclick="event.preventDefault()">Shipping Info</a></li>
+        <li><a href="#" onclick="event.preventDefault()">Returns</a></li>
+        <li><a href="#" onclick="event.preventDefault()">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Account</div>
+      <ul class="footer-links">
+        <li><a href="account.html">My Account</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li><a href="account.html">Loyalty Points</a></li>
+        <li><a href="reviews.html">Leave a Review</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 SCENTARA. All rights reserved.</span>
+    <span style="color:var(--accent)">Made with ♡ for fragrance lovers</span>
+  </div>
+</footer>
+
+<script src="../js/app.js" defer></script>
+</body>
+</html>

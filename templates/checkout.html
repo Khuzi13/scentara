@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — SCENTARA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" href="../index.html">SCENT<span>ARA</span></a>
+  <div class="nav-links">
+    <a href="shop.html">Shop</a>
+    <a href="quiz.html">Find Your Scent</a>
+    <a href="blog.html">Journal</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+    <button class="nav-btn" onclick="window.location.href='wishlist.html'" title="Wishlist">♡</button>
+    <button class="nav-btn" onclick="window.location.href='cart.html'" title="Cart">
+      🛍
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="nav-btn" onclick="window.location.href='account.html'" title="Account">👤</button>
+    <button class="mobile-nav-toggle" onclick="toggleMobileMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✓</span>
+  <span id="toastMsg">Added to cart!</span>
+</div>
+
+<!-- CHECKOUT CONTENT -->
+<div class="section" style="padding-top:100px; max-width:1200px;">
+  <!-- Coupon banner -->
+  <div class="coupon-banner" onclick="toggleCouponForm()">
+    <span>🏷️ Have a coupon? <span class="coupon-link">Click here to enter your code</span></span>
+  </div>
+  <div class="coupon-form-container" id="couponFormContainer" style="display:none;">
+    <div style="display:flex;gap:0.75rem;max-width:400px;margin-bottom:1.5rem;">
+      <input class="form-input" type="text" id="couponCodeInput" placeholder="Coupon code" style="flex:1;">
+      <button class="btn-primary" onclick="applyCoupon()" style="padding:10px 20px;border-radius:8px;font-size:0.75rem;">Apply coupon</button>
+    </div>
+  </div>
+
+  <!-- Main Checkout Grid -->
+  <div class="checkout-layout-grid">
+    <!-- Left Column: Billing details -->
+    <div class="checkout-billing-details">
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--text);margin-bottom:1.5rem;border-bottom:1px solid var(--border);padding-bottom:0.5rem;">Billing details</h2>
+      <div class="billing-form-grid">
+        <div class="form-group half">
+          <label class="form-label">First name <span style="color:#e05;">*</span></label>
+          <input class="form-input" type="text" id="fn" placeholder="">
+        </div>
+        <div class="form-group half">
+          <label class="form-label">Last name <span style="color:#e05;">*</span></label>
+          <input class="form-input" type="text" id="ln" placeholder="">
+        </div>
+        
+        <div class="form-group full">
+          <label class="form-label">Country / Region <span style="color:#e05;">*</span></label>
+          <select class="form-input" id="country">
+            <option value="Pakistan">Pakistan</option>
+            <option value="United Arab Emirates">United Arab Emirates</option>
+            <option value="Saudi Arabia">Saudi Arabia</option>
+          </select>
+        </div>
+        
+        <div class="form-group full">
+          <label class="form-label">Street address <span style="color:#e05;">*</span></label>
+          <input class="form-input" type="text" id="addr1" placeholder="House number and street name" style="margin-bottom:0.75rem;">
+          <input class="form-input" type="text" id="addr2" placeholder="Apartment, suite, unit, etc. (optional)">
+        </div>
+        
+        <div class="form-group full">
+          <label class="form-label">Town / City <span style="color:#e05;">*</span></label>
+          <input class="form-input" type="text" id="city" placeholder="">
+        </div>
+        
+        <div class="form-group full">
+          <label class="form-label">State / County <span style="color:#e05;">*</span></label>
+          <select class="form-input" id="state">
+            <option value="Sindh">Sindh</option>
+            <option value="Punjab">Punjab</option>
+            <option value="Khyber Pakhtunkhwa">Khyber Pakhtunkhwa</option>
+            <option value="Balochistan">Balochistan</option>
+            <option value="Islamabad Capital Territory">Islamabad Capital Territory</option>
+          </select>
+        </div>
+        
+        <div class="form-group full">
+          <label class="form-label">Phone <span style="color:#e05;">*</span></label>
+          <input class="form-input" type="tel" id="phone" placeholder="">
+        </div>
+        
+        <div class="form-group full">
+          <label class="form-label">Email address <span style="color:#e05;">*</span></label>
+          <input class="form-input" type="email" id="email" placeholder="">
+        </div>
+        
+        <div class="form-group full" style="margin-top: 0.5rem;">
+          <label class="form-label">How did you hear about us?</label>
+          <select class="form-input" id="marketingSource">
+            <option value="">Select an option</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Facebook">Facebook</option>
+            <option value="Friends / Family">Friends & Family</option>
+            <option value="Google Search">Google Search</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-checkbox-group" style="margin-top: 1rem;">
+          <label class="checkbox-label">
+            <input type="checkbox" id="isGift" onchange="toggleGiftMessage()"> 🎁 This order is a gift (Includes free luxury gift wrapping)
+          </label>
+        </div>
+
+        <div class="form-group full" id="giftMessageField" style="display:none; margin-top: 0.5rem;">
+          <label class="form-label">Gift Message</label>
+          <textarea class="form-input" id="giftMessageText" rows="3" placeholder="Write a personal note to be hand-written on our custom card..."></textarea>
+        </div>
+
+        <div class="form-checkbox-group" style="margin-top: 0.75rem;">
+          <label class="checkbox-label">
+            <input type="checkbox" id="newsletterSub" checked> ✉️ Keep me updated on new fragrance releases and exclusive private sales
+          </label>
+        </div>
+        
+        <div class="form-group full" style="margin-top:1.5rem;">
+          <label class="form-label">Order notes (optional)</label>
+          <textarea class="form-input" id="notes" rows="4" placeholder="Notes about your order, e.g. special notes for delivery."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Your Order review -->
+    <div class="checkout-order-review">
+      <div class="order-review-box">
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--text);margin-bottom:1.5rem;">Your order</h2>
+        
+        <!-- Order Table -->
+        <div id="checkoutOrderTableContainer"></div>
+        
+        <!-- Payment Options -->
+        <div class="payment-methods-box">
+          <div class="payment-option">
+            <label class="radio-label">
+              <input type="radio" name="payment_method" value="cod" checked onclick="togglePaymentDesc('cod')">
+              <strong>Cash on delivery</strong>
+            </label>
+            <div class="payment-desc-bubble" id="desc-cod">
+              Pay with cash upon delivery.
+            </div>
+          </div>
+          
+          <div class="payment-option">
+            <label class="radio-label">
+              <input type="radio" name="payment_method" value="bank" onclick="togglePaymentDesc('bank')">
+              <strong>Direct bank transfer</strong>
+            </label>
+            <div class="payment-desc-bubble" id="desc-bank" style="display:none;">
+              Make your payment directly into our bank account. Please use your Order ID as the payment reference.
+            </div>
+          </div>
+          
+          <div class="payment-option">
+            <label class="radio-label">
+              <input type="radio" name="payment_method" value="jazzcash" onclick="togglePaymentDesc('jazzcash')">
+              <strong>JazzCash / EasyPaisa</strong>
+            </label>
+            <div class="payment-desc-bubble" id="desc-jazzcash" style="display:none;">
+              Pay via mobile wallet. We will send you a secure prompt to authorize payment.
+            </div>
+          </div>
+        </div>
+        
+        <!-- Privacy Policy Disclaimer -->
+        <p class="privacy-disclaimer">
+          Your personal data will be used to process your order, support your experience throughout this website, and for other purposes described in our <a href="#" onclick="event.preventDefault()">privacy policy</a>.
+        </p>
+        
+        <!-- Terms Agreement -->
+        <div class="form-checkbox-group terms-checkbox">
+          <label class="checkbox-label" style="font-size:0.85rem;line-height:1.4;">
+            <input type="checkbox" id="termsAgree"> I have read and agree to the website <a href="#" onclick="event.preventDefault()" style="color:var(--accent);text-decoration:none;font-weight:500;">terms and conditions</a> <span style="color:#e05;">*</span>
+          </label>
+        </div>
+        
+        <!-- Submit Button -->
+        <button class="place-order-submit-btn" onclick="placeOrder()">Place order</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" style="cursor:pointer; text-decoration:none;" href="../index.html">SCENT<span style="color:var(--accent)">ARA</span></a>
+      <p class="footer-desc">Fine fragrances crafted for souls who refuse to be ordinary. Each bottle holds a memory waiting to be made.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Explore</div>
+      <ul class="footer-links">
+        <li><a href="shop.html">All Fragrances</a></li>
+        <li><a href="quiz.html">Fragrance Finder</a></li>
+        <li><a href="gifting.html">Gift Sets</a></li>
+        <li><a href="blog.html">Scent Journal</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Help</div>
+      <ul class="footer-links">
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="#" onclick="event.preventDefault()">Shipping Info</a></li>
+        <li><a href="#" onclick="event.preventDefault()">Returns</a></li>
+        <li><a href="#" onclick="event.preventDefault()">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Account</div>
+      <ul class="footer-links">
+        <li><a href="account.html">My Account</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li><a href="account.html">Loyalty Points</a></li>
+        <li><a href="reviews.html">Leave a Review</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 SCENTARA. All rights reserved.</span>
+    <span style="color:var(--accent)">Made with ♡ for fragrance lovers</span>
+  </div>
+</footer>
+
+<script src="../js/app.js" defer></script>
+</body>
+</html>
