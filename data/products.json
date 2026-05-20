@@ -1,0 +1,219 @@
+{
+  "products": [
+    {
+      "id": 104,
+      "name": "Khuzi",
+      "icon": "🌺",
+      "price": 9500,
+      "badge": "Gift",
+      "notes": {
+        "top": "Rose Absolue + Sakura Dream",
+        "heart": "+ Morning Dew (30ml)",
+        "base": "Satin pouch included"
+      },
+      "longevity": "Varies",
+      "desc": "Three beautiful florals in a curated gift set. Perfect for birthdays, Eid, and Mother's Day."
+    },
+    {
+      "id": 1,
+      "name": "Velvet Oud",
+      "category": "oud",
+      "icon": "🫚",
+      "price": 4500,
+      "badge": "Bestseller",
+      "notes": {
+        "top": "Bergamot, Saffron",
+        "heart": "Oud, Rose, Patchouli",
+        "base": "Amber, Musk, Sandalwood"
+      },
+      "longevity": "8–12 hours",
+      "desc": "A rich and opulent oud fragrance that evokes the grandeur of Arabian palaces. Deep, smoky, and utterly unforgettable.",
+      "sizes": [
+        { "ml": 30, "price": 2800 },
+        { "ml": 50, "price": 4500 },
+        { "ml": 100, "price": 7200 }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Rose Absolue",
+      "category": "floral",
+      "icon": "🌹",
+      "price": 3800,
+      "badge": "New",
+      "notes": {
+        "top": "Pink Pepper, Lychee",
+        "heart": "May Rose, Peony, Jasmine",
+        "base": "White Musk, Cedarwood"
+      },
+      "longevity": "6–9 hours",
+      "desc": "A timeless floral built around the world's finest May rose absolute. Feminine, radiant, and endlessly elegant.",
+      "sizes": [
+        { "ml": 30, "price": 2400 },
+        { "ml": 50, "price": 3800 },
+        { "ml": 100, "price": 6000 }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Cedarwood Rain",
+      "category": "woody",
+      "icon": "🪵",
+      "price": 3200,
+      "notes": {
+        "top": "Rain, Eucalyptus, Green Tea",
+        "heart": "Cedarwood, Vetiver, Oakmoss",
+        "base": "Sandalwood, Tonka Bean"
+      },
+      "longevity": "7–10 hours",
+      "desc": "The earthy scent of a forest after rain. Grounding, sophisticated, and perfect for the modern gentleman.",
+      "sizes": [
+        { "ml": 30, "price": 2000 },
+        { "ml": 50, "price": 3200 },
+        { "ml": 100, "price": 5200 }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Citrus Bloom",
+      "category": "citrus",
+      "icon": "🍋",
+      "price": 2800,
+      "badge": "Fresh",
+      "notes": {
+        "top": "Yuzu, Blood Orange, Grapefruit",
+        "heart": "Neroli, White Tea",
+        "base": "Musk, Light Musk"
+      },
+      "longevity": "4–6 hours",
+      "desc": "An invigorating burst of citrus perfect for morning wear. Light, uplifting, and irresistibly fresh.",
+      "sizes": [
+        { "ml": 30, "price": 1800 },
+        { "ml": 50, "price": 2800 },
+        { "ml": 100, "price": 4500 }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Oriental Nights",
+      "category": "oriental",
+      "icon": "🌙",
+      "price": 5200,
+      "badge": "Limited",
+      "notes": {
+        "top": "Cardamom, Incense",
+        "heart": "Jasmine Sambac, Iris, Frankincense",
+        "base": "Oud, Amber, Labdanum"
+      },
+      "longevity": "10–14 hours",
+      "desc": "An intoxicating oriental composition inspired by the mystique of the Middle East. Bold, sensual, and magnetic.",
+      "sizes": [
+        { "ml": 30, "price": 3200 },
+        { "ml": 50, "price": 5200 },
+        { "ml": 100, "price": 8500 }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Morning Dew",
+      "category": "fresh",
+      "icon": "🌿",
+      "price": 2600,
+      "notes": {
+        "top": "Aqua, Mint, Green Apple",
+        "heart": "Lily of the Valley, Melon",
+        "base": "Light Wood, Clean Musk"
+      },
+      "longevity": "5–7 hours",
+      "desc": "The freshness of dawn captured in a bottle. Clean, modern, and effortlessly chic.",
+      "sizes": [
+        { "ml": 30, "price": 1600 },
+        { "ml": 50, "price": 2600 },
+        { "ml": 100, "price": 4200 }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Black Saffron",
+      "category": "oriental",
+      "icon": "🖤",
+      "price": 6200,
+      "badge": "Exclusive",
+      "notes": {
+        "top": "Saffron, Black Pepper",
+        "heart": "Leather, Oud, Rose",
+        "base": "Benzoin, Patchouli, Amber"
+      },
+      "longevity": "12–16 hours",
+      "desc": "Our most exclusive fragrance. A dark, brooding oriental with rare black saffron and aged oud from Assam.",
+      "sizes": [
+        { "ml": 30, "price": 3800 },
+        { "ml": 50, "price": 6200 },
+        { "ml": 100, "price": 10000 }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Sakura Dream",
+      "category": "floral",
+      "icon": "🌸",
+      "price": 3400,
+      "notes": {
+        "top": "Cherry Blossom, Lychee",
+        "heart": "Pink Peony, Magnolia",
+        "base": "White Musk, Cashmere"
+      },
+      "longevity": "6–8 hours",
+      "desc": "A delicate Japanese-inspired floral that captures the ephemeral beauty of cherry blossom season.",
+      "sizes": [
+        { "ml": 30, "price": 2100 },
+        { "ml": 50, "price": 3400 },
+        { "ml": 100, "price": 5500 }
+      ]
+    }
+  ],
+  "giftSets": [
+    {
+      "id": 101,
+      "name": "Discovery Set",
+      "icon": "🎁",
+      "price": 2200,
+      "badge": "Gift",
+      "notes": {
+        "top": "5 x 5ml travel samples",
+        "heart": "Includes bestsellers",
+        "base": "Perfect introduction"
+      },
+      "longevity": "Varies",
+      "desc": "Five 5ml travel-size samples of our most loved fragrances. The perfect introduction to SCENTARA."
+    },
+    {
+      "id": 102,
+      "name": "The Oud Collection",
+      "icon": "🫚",
+      "price": 12000,
+      "badge": "Gift",
+      "notes": {
+        "top": "Velvet Oud + Black Saffron",
+        "heart": "Full-size 50ml each",
+        "base": "Premium gift box"
+      },
+      "longevity": "8–16 hours",
+      "desc": "Two of our finest oud fragrances presented in a handcrafted gift box with ribbon and a personal card."
+    },
+    {
+      "id": 103,
+      "name": "Floral Trio",
+      "icon": "🌺",
+      "price": 9500,
+      "badge": "Gift",
+      "notes": {
+        "top": "Rose Absolue + Sakura Dream",
+        "heart": "+ Morning Dew (30ml)",
+        "base": "Satin pouch included"
+      },
+      "longevity": "Varies",
+      "desc": "Three beautiful florals in a curated gift set. Perfect for birthdays, Eid, and Mother's Day."
+    }
+  ]
+}

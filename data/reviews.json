@@ -1,0 +1,8 @@
+[
+  { "name":"Zara M.", "loc":"Karachi", "rating":5, "product":"Velvet Oud", "text":"Absolutely mesmerizing. I get compliments every single day. The longevity is insane — 12+ hours easily!", "avatar":"👩" },
+  { "name":"Ahmed K.", "loc":"Lahore", "rating":5, "product":"Black Saffron", "text":"Best perfume I've ever owned. The saffron and leather combination is just perfect for evenings.", "avatar":"👨" },
+  { "name":"Sana R.", "loc":"Islamabad", "rating":4, "product":"Rose Absolue", "text":"Gorgeous rose fragrance, very classy. Not too sweet, not too powdery. Perfect for office.", "avatar":"👩‍💼" },
+  { "name":"Omar T.", "loc":"Karachi", "rating":5, "product":"Oriental Nights", "text":"The longevity on this is unreal. Still projecting after 14 hours. Worth every rupee.", "avatar":"🧔" },
+  { "name":"Aisha B.", "loc":"Karachi", "rating":5, "product":"Sakura Dream", "text":"Light and feminine without being boring. Perfect spring/summer scent. Already on my second bottle!", "avatar":"👧" },
+  { "name":"Hassan N.", "loc":"Lahore", "rating":4, "product":"Cedarwood Rain", "text":"Very mature and sophisticated. The sandalwood base is gorgeous. Great for formal occasions.", "avatar":"👨‍💼" }
+]
